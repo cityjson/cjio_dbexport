@@ -250,11 +250,11 @@ def bbox(polygon: Iterable) -> Tuple[float, float, float, float]:
         for vtx in ring:
             if vtx[x] < minx:
                 minx = vtx[x]
-            elif vtx[y] < miny:
+            if vtx[y] < miny:
                 miny = vtx[y]
-            elif vtx[x] > maxx:
+            if vtx[x] > maxx:
                 maxx = vtx[x]
-            elif vtx[y] > maxy:
+            if vtx[y] > maxy:
                 maxy = vtx[y]
     return minx, miny, maxx, maxy
 
