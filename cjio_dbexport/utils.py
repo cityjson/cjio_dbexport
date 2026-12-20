@@ -456,12 +456,12 @@ def write_zip(data: bytes, filename: str, outdir: Path):
     """
     outfile = outdir / filename
     if "windows" in platform().lower():
-        outzip = outfile.with_suffix(".zip")
+        outzip = outfile if outfile.suffix == ".zip" else outfile.with_name(f"{outfile.name}.zip")
         with zipfile.ZipFile(file=outzip, mode="w") as zout:
             zout.writestr(zinfo_or_arcname=filename,
                           data=data)
     else:
-        outzip = outfile.with_suffix(".json.gz")
+        outzip = outfile if outfile.suffix == ".gz" else outfile.with_name(f"{outfile.name}.gz")
         with gzip.open(outzip, "w") as zout:
             zout.write(data)
     return outzip
