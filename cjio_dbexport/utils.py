@@ -384,8 +384,11 @@ def polygon_to_ewkt(polygon, srid) -> str:
     """Creates a EWKT representation of a Simple Feature polygon.
     :returns: The EWKT string of ``polygon``
     """
-    ring = [" ".join(map(str, i)) for i in polygon[0]]
-    ewkt = f'SRID={srid};POLYGON(({",".join(ring)}))'
+    rings = [
+        "(" + ",".join(" ".join(map(str, vertex)) for vertex in ring) + ")"
+        for ring in polygon
+    ]
+    ewkt = f'SRID={srid};POLYGON({",".join(rings)})'
     return ewkt
 
 
