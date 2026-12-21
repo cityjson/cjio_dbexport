@@ -111,6 +111,7 @@ def verify_cotypes(cfg: Mapping) -> bool:
         raise ValueError(
             "The configuration file must have a member 'cityobject_type'")
     else:
+        configured_types = {str(cotype).lower() for cotype in cfg['cityobject_type']}
         for cotype in cfg['cityobject_type']:
             _cotype = cotype.lower()
             if _cotype == 'cityobjectgroup':
@@ -122,7 +123,7 @@ def verify_cotypes(cfg: Mapping) -> bool:
                 f_lvl = deepcopy(_cotype)
                 for suffix in second_level_suffixes:
                     f_lvl = f_lvl.replace(suffix, '')
-                if f_lvl not in cfg['cityobject_type']:
+                if f_lvl not in configured_types:
                     raise ValueError(f"Cannot declare 2nd-level CityObject "
                                      f"{_cotype} by itself. It must have a "
                                      f"matching 1st-level CityObject that will "
