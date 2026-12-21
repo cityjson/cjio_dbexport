@@ -201,3 +201,14 @@ class TestConfigure:
         expect = yaml.load(expect, Loader=yaml.FullLoader)
         result = configure.add_lod_keys(cfg)
         assert result == expect
+
+def test_parse_configuration_rejects_empty_file():
+    import io
+    with pytest.raises(ValueError, match="YAML mapping"):
+        configure.parse_configuration(io.StringIO(""))
+
+
+def test_parse_configuration_rejects_non_mapping_root():
+    import io
+    with pytest.raises(ValueError, match="YAML mapping"):
+        configure.parse_configuration(io.StringIO("- just\n- a list\n"))
