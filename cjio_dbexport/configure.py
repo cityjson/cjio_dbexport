@@ -45,6 +45,11 @@ def parse_configuration(config: TextIO) -> Mapping:
     except Exception as e:
         log.exception(e)
         raise
+    if not isinstance(cfg_stream, Mapping):
+        raise ValueError(
+            "The configuration file must contain a YAML mapping "
+            "(it is empty or has a non-mapping root value)"
+        )
     try:
         verify_cotypes(cfg_stream)
     except ValueError as e:
