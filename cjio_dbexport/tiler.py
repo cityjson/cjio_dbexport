@@ -38,10 +38,10 @@ def create_extent_table(conn: pgutils.PostgresConnection, srid: int, extent: sql
     """Creates a table in Postgres for storing the tile index extent.
     :returns: True on success
     """
-    srid = str(srid)
-    if srid is None or len(srid) == 0:
+    if srid is None or len(str(srid).strip()) == 0:
         raise ValueError(f"SRID={srid} is not valid. Set it in the configuration "
                          f" file at tile_index.srid")
+    srid = str(srid)
     query_params = {
         'extent_name': extent,
         'srid': srid
@@ -65,10 +65,10 @@ def create_tx_table(conn: pgutils.PostgresConnection, tile_index, srid, drop=Fal
     """Creates an extent table in Postgres for storing the tile index extent.
     :returns: True on success
     """
-    srid = str(srid)
-    if srid is None or len(srid) == 0:
+    if srid is None or len(str(srid).strip()) == 0:
         raise ValueError(f"SRID={srid} is not valid. Set it in the configuration "
                          f" file at tile_index.srid")
+    srid = str(srid)
     query_schema = sql.SQL(
         "CREATE SCHEMA IF NOT EXISTS {};"
     ).format(tile_index.schema.id)
