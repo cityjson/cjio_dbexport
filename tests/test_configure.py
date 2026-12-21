@@ -77,6 +77,16 @@ class TestConfigure:
         with pytest.raises(ValueError):
             configure.verify_cotypes(cfg)
 
+    def test_verify_cotypes_2nd_level_parent_is_case_insensitive(self):
+        """A BuildingPart can refer to a Building regardless of key casing."""
+        cfg = {
+            'cityobject_type': {
+                'Building': [],
+                'BuildingPart': [],
+            }
+        }
+        assert configure.verify_cotypes(cfg)
+
     def test_verify_cotypes_invalid_1st(self, cfg_open):
         """Invalid 2nd-level type"""
         cfg = yaml.load(cfg_open, Loader=yaml.FullLoader)
