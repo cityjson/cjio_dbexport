@@ -201,3 +201,39 @@ class TestConfigure:
         expect = yaml.load(expect, Loader=yaml.FullLoader)
         result = configure.add_lod_keys(cfg)
         assert result == expect
+
+def test_add_lod_keys_requires_global_lod_for_plain_geometry_field():
+    cfg = {
+        'geometries': {'lod': None, 'type': None},
+        'cityobject_type': {
+            'Building': [
+                {
+                    'schema': 'public',
+                    'table': 'building',
+                    'field': {
+                        'pk': 'ogc_fid',
+                        'geometry': 'wkb_geometry',
+                        'cityobject_id': 'identificatie',
+                    },
+                }
+            ]
+        },
+    }
+    with pytest.raises(ValueError, match="geometries.lod"):
+        configure.add_lod_keys(cfg)
+
+
+def test_parse_configuration_rejects_plain_geometry_without_global_lod():
+    cfg = """
+    cityobject_type:
+      Building:
+        - schema: public
+          table: building
+          field:
+            pk: ogc_fid
+            geometry: wkb_geometry
+            cityobject_id: identificatie
+    """
+    import io
+    with pytest.raises(ValueError, match="geometries.lod"):
+        configure.parse_configuration(io.StringIO(cfg))

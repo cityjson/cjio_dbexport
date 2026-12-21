@@ -174,12 +174,20 @@ def add_lod_keys(cfg: Mapping) -> Mapping:
         for i, relation in enumerate(relations):
             # If the lod is declared globally
             if isinstance(relation['field']['geometry'], str):
+                global_lod = cfg.get('geometries', {}).get('lod')
+                if global_lod is None:
+                    raise ValueError(
+                        f"Cannot use a plain geometry column name for "
+                        f"{cotype} without a global 'geometries.lod' "
+                        f"declaration. Define 'geometries.lod' or use a "
+                        f"per-table LoD mapping for 'geometry'."
+                    )
                 # We create the LoD key as '1.3' -> 'lod13'
-                lod_key = f"lod{str(cfg['geometries']['lod']).replace('.','')}"
+                lod_key = f"lod{str(global_lod).replace('.','')}"
                 lod_name_type = {
                     lod_key: {
                         'name': relation['field']['geometry'],
-                        'type': cfg['geometries']['type']
+                        'type': cfg.get('geometries', {}).get('type')
                     }
                 }
                 cfg_updated['cityobject_type'][cotype][i]['field']['geometry'] = lod_name_type
